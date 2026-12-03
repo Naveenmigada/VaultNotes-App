@@ -46,84 +46,86 @@ async function sendOtpEmail(email, otp) {
 
   const text = `Your VaultNotes login verification code is: ${otp}. It will expire in 5 minutes.`;
 
-  const html = `
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>VaultNotes OTP</title>
-      </head>
 
-      <body style="margin:0;padding:0;background-color:#0F172A;font-family:Arial,sans-serif;">
-        <table border="0" cellpadding="0" cellspacing="0" width="100%"
-          style="background-color:#0F172A;padding:40px 0;">
-          <tr>
-            <td align="center">
+const html = `
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultNotes OTP</title>
+  </head>
 
-              <table border="0" cellpadding="0" cellspacing="0" width="100%"
-                style="max-width:480px;background-color:#111827;border:1px solid #1E293B;border-radius:20px;">
+  <body style="margin:0;padding:0;background-color:#0F172A;font-family:Arial,sans-serif;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%"
+      style="background-color:#0F172A;padding:40px 0;">
+      <tr>
+        <td align="center">
 
-                <tr>
-                  <td align="center" style="padding:36px 30px 20px;">
-                    <div style="width:52px;height:52px;background-color:#6366F1;border-radius:14px;font-size:26px;font-weight:900;color:#FFFFFF;line-height:52px;">
-                      V
-                    </div>
+          <table border="0" cellpadding="0" cellspacing="0" width="100%"
+            style="max-width:480px;background-color:#111827;border:1px solid #1E293B;border-radius:20px;">
 
-                    <h1 style="color:#F8FAFC;font-size:22px;font-weight:800;letter-spacing:2px;margin:16px 0 4px;">
-                      VAULTNOTES
-                    </h1>
+            <tr>
+              <td align="center" style="padding:36px 30px 20px;">
+                <div style="width:52px;height:52px;background-color:#6366F1;border-radius:14px;font-size:26px;font-weight:900;color:#FFFFFF;line-height:52px;">
+                  V
+                </div>
 
-                    <p style="color:#94A3B8;font-size:12px;margin:0;">
-                      Your thoughts. Your space. Your vault.
-                    </p>
-                  </td>
-                </tr>
+                <h1 style="color:#F8FAFC;font-size:22px;font-weight:800;letter-spacing:2px;margin:16px 0 4px;">
+                  VAULTNOTES
+                </h1>
 
-                <tr>
-                  <td style="padding:10px 36px 20px;text-align:center;">
-                    <p style="color:#E2E8F0;font-size:15px;line-height:24px;margin:0 0 24px;">
-                      You requested a secure login code for your VaultNotes account.
-                      Use the verification code below to sign in:
-                    </p>
+                <p style="color:#94A3B8;font-size:12px;margin:0;">
+                  Your thoughts. Your space. Your vault.
+                </p>
+              </td>
+            </tr>
 
-                    <table border="0" cellpadding="0" cellspacing="0" width="100%">
-                      <tr>
-                        <td align="center"
-                          style="background-color:#1E293B;border:1px solid #334155;border-radius:14px;padding:20px;">
-                          <span style="font-family:monospace;font-size:36px;font-weight:800;color:#818CF8;letter-spacing:10px;">
-                            ${otp}
-                          </span>
-                        </td>
-                      </tr>
-                    </table>
+            <tr>
+              <td style="padding:10px 36px 20px;text-align:center;">
+                <p style="color:#E2E8F0;font-size:15px;line-height:24px;margin:0 0 24px;">
+                  You requested a secure login code for your VaultNotes account.
+                  Use the verification code below to sign in:
+                </p>
 
-                    <p style="color:#94A3B8;font-size:13px;margin:24px 0 0;">
-                      This code expires in
-                      <strong style="color:#E2E8F0;">5 minutes</strong>.
-                      If you didn't request it, you can safely ignore this email.
-                    </p>
-                  </td>
-                </tr>
+                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                  <tr>
+                    <td align="center"
+                      style="background-color:#1E293B;border:1px solid #334155;border-radius:14px;padding:20px;">
+                      <span style="font-family:monospace;font-size:36px;font-weight:800;color:#818CF8;letter-spacing:10px;">
+                        ${otp}
+                      </span>
+                    </td>
+                  </tr>
+                </table>
 
-                <tr>
-                  <td style="background-color:#0B1120;padding:20px 30px;text-align:center;border-top:1px solid #1E293B;">
-                    <p style="color:#64748B;font-size:11px;margin:0;line-height:18px;">
-                      &copy; ${new Date().getFullYear()} VaultNotes App. All rights reserved.
-                      <br>
-                      Secure Encrypted Note Management.
-                    </p>
-                  </td>
-                </tr>
+                <p style="color:#94A3B8;font-size:13px;margin:24px 0 0;">
+                  This code expires in
+                  <strong style="color:#E2E8F0;">5 minutes</strong>.
+                  If you didn't request it, you can safely ignore this email.
+                </p>
+              </td>
+            </tr>
 
-              </table>
+            <tr>
+              <td style="background-color:#0B1120;padding:20px 30px;text-align:center;border-top:1px solid #1E293B;">
+                <p style="color:#64748B;font-size:11px;margin:0;line-height:18px;">
+                  &copy; ${new Date().getFullYear()} VaultNotes App. All rights reserved.
+                  <br>
+                  Secure Encrypted Note Management.
+                </p>
+              </td>
+            </tr>
 
-            </td>
-          </tr>
-        </table>
-      </body>
-    </html>
-  `;
+          </table>
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
+`;
+
 
   // Create multipart email message
   const boundary = `vaultnotes_${Date.now()}`;
