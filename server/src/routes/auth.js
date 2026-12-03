@@ -3,6 +3,7 @@ const express = require('express');
 const jwt = require('jsonwebtoken');
 const { createClient } = require('@supabase/supabase-js');
 const { Resend } = require('resend');
+const { google } = require('googleapis');
 
 const router = express.Router();
 
@@ -14,6 +15,61 @@ const supabase = createClient(
 
 // Initialize Resend Email Client
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+// Google OAuth Client
+const oauth2Client = new google.auth.OAuth2(
+  process.env.GOOGLE_CLIENT_ID,
+  process.env.GOOGLE_CLIENT_SECRET,
+  process.env.GOOGLE_REDIRECT_URI
+);
+
+// Gmail permission
+const GMAIL_SCOPES = [
+  'https://www.googleapis.com/auth/gmail.send',
+];
+
+// Temporary route: Start Google authorization
+router.get('/google', (req, res) => {
+  const authUrl = oauth2Client.generateAuthUrl({
+    access_type: 'offline',
+    prompt: 'consent',
+    scope: GMAIL_SCOPES,
+  });
+
+  res.redirect(authUrl);
+});
+
+// Temporary route: Google authorization callback
+router.get('/google/callback', async (req, res) => {
+  try {
+    const { code } = req.query;
+
+    if (!code) {
+      return res.status(400).send('Google authorization code missing.');
+    }
+
+    const { tokens } = await oauth2Client.getToken(code);
+
+    if (!tokens.refresh_token) {
+      return res.status(400).send(
+        'Refresh token was not returned. Please authorize again.'
+      );
+    }
+
+    // Temporary: Display refresh token once so you can save it.
+    res.send(`
+      <h2>VaultNotes Gmail authorization successful!</h2>
+      <p>Copy this refresh token and save it securely in Render.</p>
+      <textarea rows="8" cols="80" readonly>${tokens.refresh_token}</textarea>
+      <p>Do not share this token with anyone.</p>
+    `);
+
+  } catch (error) {
+    console.error('Google OAuth Error:', error.message);
+
+    res.status(500).send('Google authorization failed. Check Render logs.');
+  }
+});
 
 // 1. POST /api/auth/send-otp
 router.post('/send-otp', async (req, res) => {
